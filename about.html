@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me - Elijah Pen Ompad</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url(wallpaper-anime1-web.jpg);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #1a1a1a;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    nav {
+  background: rgba(30, 30, 60, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 15px 0;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  text-align: center;  /* ADD THIS LINE */
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 25px;
+      font-weight: 600;
+      font-size: 1.1em;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      display: inline-block;
+      position: relative;
+    }
+
+    nav a::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00bcd4, #64ffda);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    nav a:hover {
+      color: #64ffda;
+      transform: translateY(-2px);
+      background: rgba(100, 255, 218, 0.1);
+    }
+
+    nav a:hover::before {
+      width: 80%;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 100px auto 50px;
+      padding: 40px 20px;
+    }
+
+    .profile-section {
+      background-color: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 50px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      animation: fadeInUp 0.8s ease-out;
+      backdrop-filter: blur(10px);
+    }
+
+    @keyframes fadeInUp {
+      from { 
+        opacity: 0; 
+        transform: translateY(30px); 
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0); 
+      }
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .profile-image-container {
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .profile-image {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #00bcd4;
+      box-shadow: 0 8px 25px rgba(0, 188, 212, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .profile-image:hover {
+      transform: scale(1.05);
+    }
+
+    .profile-intro {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .profile-intro h1 {
+      color: #1a1a1a;
+      font-size: 36px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .profile-intro .title {
+      color: #00bcd4;
+      font-size: 20px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .bio-section {
+      line-height: 1.8;
+      color: #333;
+      margin-bottom: 40px;
+    }
+
+    .bio-section p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .highlight-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 30px;
+      border-radius: 15px;
+      color: white;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .highlight-card:nth-child(2) {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .highlight-card:nth-child(3) {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .highlight-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .highlight-card p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .interests {
+      margin-top: 40px;
+      padding: 30px;
+      background-color: rgba(0, 188, 212, 0.1);
+      border-radius: 15px;
+      border-left: 5px solid #00bcd4;
+    }
+
+    .interests h2 {
+      color: #1a1a1a;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .interests-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .interest-tag {
+      background-color: #00bcd4;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+
+    .interest-tag:hover {
+      background-color: #0097a7;
+    }
+
+    .gallery-section {
+      margin-top: 40px;
+      padding: 40px 30px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      border-radius: 15px;
+      border: 2px solid rgba(0, 188, 212, 0.2);
+    }
+
+    .gallery-section h2 {
+      color: #1a1a1a;
+      font-size: 32px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .gallery-subtitle {
+      text-align: center;
+      color: #666;
+      font-size: 16px;
+      margin-bottom: 30px;
+      font-style: italic;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(0, 188, 212, 0.4);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+      padding: 20px;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      transform: translateY(0);
+    }
+
+    .gallery-overlay p {
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      text-align: center;
+    }
+
+    .certificates-section {
+      margin-top: 40px;
+      padding: 40px 30px;
+      background: linear-gradient(135deg, rgba(245, 87, 108, 0.1), rgba(240, 147, 251, 0.1));
+      border-radius: 15px;
+      border: 2px solid rgba(245, 87, 108, 0.2);
+    }
+
+    .certificates-section h2 {
+      color: #1a1a1a;
+      font-size: 32px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .certificates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .certificate-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      aspect-ratio: 1.414/1;
+      cursor: pointer;
+      background: white;
+    }
+
+    .certificate-item:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 50px rgba(245, 87, 108, 0.4);
+    }
+
+    .certificate-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .certificate-item:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.8);
+    }
+
+    .certificate-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.95), rgba(118, 75, 162, 0.95));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .certificate-item:hover .certificate-overlay {
+      opacity: 1;
+    }
+
+    .certificate-info {
+      text-align: center;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .certificate-item:hover .certificate-info {
+      transform: translateY(0);
+    }
+
+    .certificate-info h3 {
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .certificate-info p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .projects-section {
+      margin-top: 40px;
+      padding: 40px 30px;
+      background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1));
+      border-radius: 15px;
+      border: 2px solid rgba(79, 172, 254, 0.2);
+    }
+
+    .projects-section h2 {
+      color: #1a1a1a;
+      font-size: 32px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .project-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      aspect-ratio: 16/10;
+      cursor: pointer;
+      background: white;
+    }
+
+    .project-item:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 50px rgba(79, 172, 254, 0.4);
+    }
+
+    .project-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .project-item:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.8);
+    }
+
+    .project-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(79, 172, 254, 0.95), rgba(0, 242, 254, 0.95));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .project-item:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .project-info {
+      text-align: center;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .project-item:hover .project-info {
+      transform: translateY(0);
+    }
+
+    .project-info h3 {
+      color: white;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .project-info p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .profile-section {
+        padding: 30px 20px;
+      }
+
+      .profile-intro h1 {
+        font-size: 28px;
+      }
+
+      .highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .certificates-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="contact.html">Contact</a>
+    <a href="journal.html">Journal</a>
+  </nav>
+
+  <div class="container">
+    <div class="profile-section">
+      <div class="profile-header">
+        <div class="profile-image-container">
+          <img src="elijah.jpg" alt="Elijah Pen Ompad" class="profile-image">
+        </div>
+        <div class="profile-intro">
+          <h1>Elijah Pen Ompad</h1>
+          <p class="title">3rd Year BSIT Student | Creative Developer | Tech Enthusiast</p>
+          <p style="color: #666; font-size: 16px;">📍 Holy Cross of Davao College</p>
+        </div>
+      </div>
+
+      <div class="bio-section">
+        <p>
+          Hi! I'm <strong>Elijah Pen Ompad</strong>, a passionate third-year Bachelor of Science in Information Technology student at Holy Cross of Davao College. I'm driven by a deep love for technology, creativity, and continuous learning.
+        </p>
+        <p>
+          Beyond coding and tech, I find balance through various interests. I'm an avid artist who loves expressing creativity through different mediums, a dedicated gamer who appreciates strategic thinking and immersive experiences, and an enthusiastic badminton player who values both competition and teamwork.
+        </p>
+        <p>
+          What defines me most is my patience and passion in everything I pursue. I believe in the power of learning from others and deeply value those who share their wisdom and advice with me. Every piece of guidance helps shape my journey and growth.
+        </p>
+      </div>
+
+      <div class="highlights">
+        <div class="highlight-card">
+          <h3>🎓 Education</h3>
+          <p>Currently pursuing BSIT at Holy Cross of Davao College, building strong foundations in technology and innovation.</p>
+        </div>
+        <div class="highlight-card">
+          <h3>💡 Values</h3>
+          <p>Passionate, patient, and grateful. I believe in continuous growth and cherish the advice of mentors.</p>
+        </div>
+        <div class="highlight-card">
+          <h3>🚀 Vision</h3>
+          <p>Building meaningful solutions that help people and transform creative ideas into reality.</p>
+        </div>
+      </div>
+
+      <div class="interests">
+        <h2>My Interests & Hobbies</h2>
+        <div class="interests-list">
+          <span class="interest-tag">🎨 Digital Arts</span>
+          <span class="interest-tag">💻 Web Development</span>
+          <span class="interest-tag">🎮 Gaming</span>
+          <span class="interest-tag">🏸 Badminton</span>
+          <span class="interest-tag">📚 Learning New Skills</span>
+          <span class="interest-tag">🎯 Problem Solving</span>
+        </div>
+      </div>
+
+      <div class="gallery-section">
+        <h2>📸 My Tour Gallery and Written Journals</h2>
+        <p class="gallery-subtitle">Capturing moments from my adventures and experiences</p>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="lapulapu.jpg" alt="Tour Photo 1">
+            <div class="gallery-overlay">
+              <p>Mactan, Lapu Lapu City</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="santonino.jpg" alt="Tour Photo 2">
+            <div class="gallery-overlay">
+              <p>Cebu Church</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="baihotel.jpg" alt="Tour Photo 3">
+            <div class="gallery-overlay">
+              <p>5 star Bai Hotel</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="grouppic.jpg" alt="Tour Photo 4">
+            <div class="gallery-overlay">
+              <p>Memories with them</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="ship.jpg" alt="Tour Photo 5">
+            <div class="gallery-overlay">
+              <p>Monument</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="chocolatehills.jpg" alt="Tour Photo 6">
+            <div class="gallery-overlay">
+              <p>Stunning Chocolate Hills</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="worldtech.jpg" alt="Tour Photo 6">
+            <div class="gallery-overlay">
+              <p>WorldTech written journal</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="rivanitcebu.jpg" alt="Tour Photo 6">
+            <div class="gallery-overlay">
+              <p>Rivan IT Cebu written journal</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="codechumcompany.jpg" alt="Tour Photo 6">
+            <div class="gallery-overlay">
+              <p>CodeChum Company written journal</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="matatechnologies.jpg" alt="Tour Photo 6">
+            <div class="gallery-overlay">
+              <p>MATA Technologies written journal</p>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="tarsier117.jpg" alt="Tour Photo 6">
+            <div class="gallery-overlay">
+              <p>T.A.R.S.I.E.R 117 written journal</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="certificates-section">
+        <h2>🏆 Certifications</h2>
+        <p class="gallery-subtitle">Milestones in my learning journey and professional development</p>
+        <div class="certificates-grid">
+          <div class="certificate-item">
+            <img src="tourCert.jpg" alt="Certificate 1">
+            <div class="certificate-overlay">
+              <div class="certificate-info">
+                <h3>Educational Tour Certificate</h3>
+                <p>Issued by WATT</p>
+              </div>
+            </div>
+          </div>
+          <div class="certificate-item">
+            <img src="html.jpg" alt="Certificate 2">
+            <div class="certificate-overlay">
+              <div class="certificate-info">
+                <h3>HTML CSS</h3>
+                <p>Issued by Udemy</p>
+              </div>
+            </div>
+          </div>
+          <div class="certificate-item">
+            <img src="python.jpg" alt="Certificate 3">
+            <div class="certificate-overlay">
+              <div class="certificate-info">
+                <h3>Python Programming</h3>
+                <p>Issued by Udemy</p>
+              </div>
+            </div>
+          </div>
+          <div class="certificate-item">
+            <img src="c++.jpg" alt="Certificate 4">
+            <div class="certificate-overlay">
+              <div class="certificate-info">
+                <h3>C++ Programming</h3>
+                <p>Issued by Udemy</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="projects-section">
+        <h2>💼 My Projects</h2>
+        <p class="gallery-subtitle">Showcasing my creative work and technical achievements</p>
+        <div class="projects-grid">
+          <div class="project-item">
+            <img src="drdental.jpg" alt="Project 1">
+            <div class="project-overlay">
+              <div class="project-info">
+                <h3>Dr. Dental Appointment System</h3>
+                <p>A web base appointment/booking system for Dr. Dental Care Clinic in Davao City</p>
+              </div>
+            </div>
+          </div>
+          <div class="project-item">
+            <img src="todolist.png" alt="Project 2">
+            <div class="project-overlay">
+              <div class="project-info">
+                <h3>To Do List App</h3>
+                <p>A mobile application about listing your works/task to track it better</p>
+              </div>
+            </div>
+          </div>
+          <div class="project-item">
+            <img src="burgersystem.png" alt="Project 3">
+            <div class="project-overlay">
+              <div class="project-info">
+                <h3>Burger Ordering System</h3>
+                <p>A django project about burger and other menu ordering system, with superuser account which is admin that can track the orders, sale, and delivery pendings of a customer's order</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

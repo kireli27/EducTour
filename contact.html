@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Elijah Pen Ompad</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url(wallpaper-anime1-web.jpg);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Overlay for better text readability */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: -1;
+    }
+
+    nav {
+      background: rgba(30, 30, 60, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 20px 0;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    nav a {
+      color: #00bcd4;
+      text-decoration: none;
+      margin: 0 25px;
+      font-weight: 600;
+      font-size: 1.1em;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      display: inline-block;
+      position: relative;
+    }
+
+    nav a::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00bcd4, #64ffda);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    nav a:hover {
+      color: #64ffda;
+      transform: translateY(-2px);
+      background: rgba(100, 255, 218, 0.1);
+    }
+
+    nav a:hover::before {
+      width: 80%;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+
+    .content-box {
+      background: linear-gradient(135deg, rgba(20, 20, 40, 0.85), rgba(40, 40, 80, 0.85));
+      backdrop-filter: blur(15px);
+      padding: 60px 80px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 800px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(100, 255, 218, 0.2);
+      animation: fadeInScale 1s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .content-box::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(100, 255, 218, 0.1) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes fadeInScale {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: translate(0, 0);
+      }
+      50% {
+        transform: translate(-10%, -10%);
+      }
+    }
+
+    .content-box h1 {
+      font-size: 3em;
+      margin-bottom: 30px;
+      background: linear-gradient(45deg, #ffffff, #64ffda);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 0 30px rgba(100, 255, 218, 0.3);
+    }
+
+    .content-box > p {
+      font-size: 1.3em;
+      color: #b0e0e6;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-item {
+      background: rgba(100, 255, 218, 0.05);
+      margin: 20px 0;
+      padding: 25px 35px;
+      border-radius: 15px;
+      border: 1px solid rgba(100, 255, 218, 0.2);
+      transition: all 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(100, 255, 218, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .contact-item:hover::before {
+      left: 100%;
+    }
+
+    .contact-item:hover {
+      transform: translateX(10px);
+      background: rgba(100, 255, 218, 0.1);
+      border-color: rgba(100, 255, 218, 0.5);
+      box-shadow: 0 10px 30px rgba(0, 188, 212, 0.3);
+    }
+
+    .contact-icon {
+      font-size: 2em;
+      filter: drop-shadow(0 0 10px rgba(100, 255, 218, 0.5));
+    }
+
+    .contact-item span {
+      font-size: 1.1em;
+      color: #b0e0e6;
+      font-weight: 500;
+    }
+
+    .contact-item a {
+      color: #00bcd4;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .contact-item a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #00bcd4, #64ffda);
+      transition: width 0.3s ease;
+    }
+
+    .contact-item a:hover {
+      color: #64ffda;
+      text-shadow: 0 0 15px rgba(100, 255, 218, 0.6);
+    }
+
+    .contact-item a:hover::after {
+      width: 100%;
+    }
+
+    .floating-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(100, 255, 218, 0.6);
+      border-radius: 50%;
+      animation: float 15s infinite;
+      box-shadow: 0 0 10px rgba(100, 255, 218, 0.8);
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) translateX(50px);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .content-box {
+        padding: 40px 30px;
+        width: 95%;
+      }
+
+      .content-box h1 {
+        font-size: 2em;
+      }
+
+      .content-box > p {
+        font-size: 1.1em;
+      }
+
+      nav a {
+        margin: 0 10px;
+        font-size: 0.9em;
+        padding: 8px 15px;
+      }
+
+      .contact-item {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-particles" id="particles"></div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Me</a>
+    <a href="journal.html">Journal</a>
+  </nav>
+
+  <main>
+    <div class="content-box">
+      <h1>Contact Me</h1>
+      <p>You can contact me through:</p>
+      <ul class="contact-list">
+        <li class="contact-item">
+          <span class="contact-icon">📧</span>
+          <span>Email: <a href="mailto:elijahpen.ompd@hcdc.edu.ph">elijahpen.ompd@hcdc.edu.ph</a></span>
+        </li>
+        <li class="contact-item">
+          <span class="contact-icon">📘</span>
+          <span>Facebook: <a href="https://www.facebook.com/elijahpen.ompad.9" target="_blank">facebook.com/Elijahpen Ompad</a></span>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    // Create floating particles
+    const particlesContainer = document.getElementById('particles');
+    const particleCount = 30;
+
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 15 + 's';
+      particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+      particlesContainer.appendChild(particle);
+    }
+  </script>
+</body>
+</html>

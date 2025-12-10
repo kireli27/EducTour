@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorldTech Experience - Elijah Pen Ompad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url(wallpaper-anime1-web.jpg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+
+        nav {
+            background: rgba(30, 30, 60, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            text-align: center;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav a {
+            color: #00bcd4;
+            text-decoration: none;
+            margin: 0 25px;
+            font-weight: 600;
+            font-size: 1.1em;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            position: relative;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00bcd4, #64ffda);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover {
+            color: #64ffda;
+            transform: translateY(-2px);
+            background: rgba(100, 255, 218, 0.1);
+        }
+
+        nav a:hover::before {
+            width: 80%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                transform: translateY(-30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .company-logo {
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .company-logo img {
+            width: 180px;
+            height: auto;
+            filter: drop-shadow(0 0 20px rgba(100, 255, 218, 0.5));
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .company-title {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #ffffff, #64ffda);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .company-subtitle {
+            font-size: 1.3em;
+            color: #b0e0e6;
+            font-style: italic;
+        }
+
+        .content-card {
+            background: linear-gradient(135deg, rgba(20, 20, 40, 0.9), rgba(40, 40, 80, 0.9));
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .content-card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .content-card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .content-card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(100, 255, 218, 0.1), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .content-card:hover::before {
+            left: 100%;
+        }
+
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: inline-block;
+            filter: drop-shadow(0 0 15px rgba(100, 255, 218, 0.5));
+        }
+
+        .card-title {
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            color: #64ffda;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-content {
+            font-size: 1.2em;
+            line-height: 1.9;
+            color: #e0e0e0;
+            text-align: justify;
+        }
+
+        .highlight {
+            color: #64ffda;
+            font-weight: 600;
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(100, 255, 218, 0.6);
+            border-radius: 50%;
+            animation: particleFloat 15s infinite;
+            box-shadow: 0 0 10px rgba(100, 255, 218, 0.8);
+        }
+
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Style for the logo container */
+        .company-logo {
+        /* The main frame properties */
+          border: 3px solid #64ffda; /* 3px thick, solid line, in a light teal/cyan color */
+          border-radius: 10px;      /* Slightly rounded corners */
+          padding: 15px;            /* Spacing between the frame and the logo image */
+          display: inline-block;    /* Ensures the div only takes up the space it needs */
+          text-align: center;
+        }
+
+        /* Optional: Ensure the image inside scales correctly */
+        .company-logo img {
+          max-width: 100%;
+          height: auto;
+          display: block;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #00bcd4, #64ffda);
+            color: #000;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 188, 212, 0.4);
+        }
+
+        .back-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(100, 255, 218, 0.6);
+        }
+
+        .photo-gallery {
+            margin-top: 60px;
+            padding: 50px;
+            background: linear-gradient(135deg, rgba(20, 20, 40, 0.9), rgba(40, 40, 80, 0.9));
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        .gallery-title {
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            color: #64ffda;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            animation: fadeInUp 1s ease-out;
+            animation-delay: 0.8s;
+            animation-fill-mode: both;
+        }
+
+        .gallery-item {
+            background: rgba(100, 255, 218, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 188, 212, 0.4);
+            border-color: rgba(100, 255, 218, 0.6);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            padding: 20px;
+            color: #b0e0e6;
+            font-size: 1.1em;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .company-title {
+                font-size: 2.5em;
+            }
+
+            .company-logo {
+                font-size: 3.5em;
+            }
+
+            .content-card {
+                padding: 30px;
+            }
+
+            .card-title {
+                font-size: 1.8em;
+                flex-direction: column;
+            }
+
+            .card-content {
+                font-size: 1.1em;
+            }
+
+            nav a {
+                margin: 0 10px;
+                font-size: 0.9em;
+                padding: 8px 15px;
+            }
+
+            .photo-gallery {
+                padding: 30px 20px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-particles" id="particles"></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="journal.html">Journal</a>
+    </nav>
+
+    <div class="container">
+        <div class="header-section">
+            <div class="company-logo">
+                <img src="RIVAN.jpg" alt="WorldTech Logo">
+            </div>
+            <h1 class="company-title">Rivan IT Cebu</h1>
+            <p class="company-subtitle">School of Technology</p>
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title">
+                <span class="card-icon">🏢</span>
+                Company Overview
+            </h2>
+            <p class="card-content">
+                <span class="highlight">Rivan IT Cebu</span> is a training center. Established under the network of **Rivan School of Technology Inc.** (Founded 1999) it specializes in IT and Networking certification courses such as <span class="highlight">Cisco CCNA/CCNP, Linux, Security, and VolP</span>. For someone in Electronics Engineering, it can be a useful complement if you're looking to build skills in networking, infrastructure, or IT-hardware integration, but it may not provide the full breadth of electronics engineering topics (like analog/digital circuit design, embedded systems, power electronics). In students forums, its networking courses are noted as <span class="highlight">"good for getting your foot in the door"</span> for IT roles. In short: good for IT/network side of electronics, less ideal if your goal is full electronics design engineering.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title">
+                <span class="card-icon">👁️</span>
+                My Observations
+            </h2>
+            <p class="card-content">
+                In our discussion about their company, I have observed that their company is responsible in <span class="highlight">setting up networks in most of Cebu</span>. They also give <span class="highlight">CCNA certificates</span> to those who pass their exams. They currently have a branch in Manila and are <span class="highlight">coming soon to Davao City</span>.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <h2 class="card-title">
+                <span class="card-icon">💡</span>
+                Key Learnings
+            </h2>
+            <p class="card-content">
+                From Rivan IT, I've learned the importance of **specialized IT skills** in the professional world, particularly in networking. For an ECE student, acquiring certifications like <span class="highlight">CCNA</span> can be a game-changer, bridging the gap between theoretical knowledge and practical infrastructure deployment. It highlighted that our electronics background provides a strong base for understanding <span class="highlight">hardware integration</span> and <span class="highlight">data transmission</span>, but dedicated training in protocols and system management is crucial for roles in modern IT infrastructure.
+            </p>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="journal.html" class="back-button">← Back to Journal</a>
+        </div>
+
+        <div class="photo-gallery">
+            <h2 class="gallery-title">
+                <span class="card-icon">📸</span>
+                Documentation & Highlights
+            </h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="rivanit_1.jpg" alt="WorldTech Presentation - Featured Clients">
+                    <p class="gallery-caption">Showcasing their cute tortoise pet</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="rivanit_2.jpg" alt="WorldTech Trainer Elizabeth Arquiza">
+                    <p class="gallery-caption">Rivan IT's young employee (we call him kuya) - demonstrating to us how to set up a Router, Firewall, Switches, and end devices.</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="rivanit_3.jpg" alt="Cybersecurity Presentation">
+                    <p class="gallery-caption">"Rivan IT's training room - for Cisco and Telephone configurations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 30;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
